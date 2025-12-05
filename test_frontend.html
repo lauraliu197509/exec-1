@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前端功能测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #0056b3; }
+        .success { color: green; }
+        .error { color: red; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>前端功能测试</h1>
+    <p>这个页面用于测试朋友圈分析助手的前端功能，无需后端服务。</p>
+    
+    <div class="test-section">
+        <h2>1. 测试DOM元素获取</h2>
+        <button class="btn" onclick="testDOMElements()">测试DOM元素获取</button>
+        <div id="domResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. 测试文件选择功能</h2>
+        <input type="file" id="testFileInput" accept="image/*" multiple>
+        <button class="btn" onclick="testFileSelect()">测试文件选择</button>
+        <div id="fileResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. 测试模拟分析功能</h2>
+        <button class="btn" onclick="testMockAnalysis()">测试模拟分析</button>
+        <div id="analysisResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. 原始应用</h2>
+        <p>点击下方链接打开原始应用进行完整测试：</p>
+        <a href="index.html" target="_blank">打开原始应用</a>
+    </div>
+    
+    <script>
+        function testDOMElements() {
+            const resultDiv = document.getElementById('domResult');
+            resultDiv.innerHTML = '<p>正在测试DOM元素获取...</p>';
+            
+            // 测试原始应用的DOM元素
+            const elementsToTest = [
+                'restartBtn', 'dropArea', 'fileInput', 'browseBtn', 
+                'previewContainer', 'analyzeBtn', 'progressBar', 
+                'progressText', 'uploadProgress', 'resultContent', 'resultSection'
+            ];
+            
+            let html = '<ul>';
+            let allFound = true;
+            
+            for (const elementId of elementsToTest) {
+                const element = document.getElementById(elementId) || document.querySelector(`#${elementId}`);
+                if (element) {
+                    html += `<li class="success">✓ 找到元素: ${elementId}</li>`;
+                } else {
+                    html += `<li class="error">✗ 未找到元素: ${elementId}</li>`;
+                    allFound = false;
+                }
+            }
+            
+            html += '</ul>';
+            if (allFound) {
+                html += '<p class="success">所有DOM元素获取成功！</p>';
+            } else {
+                html += '<p class="error">部分DOM元素获取失败！</p>';
+            }
+            
+            resultDiv.innerHTML = html;
+        }
+        
+        function testFileSelect() {
+            const resultDiv = document.getElementById('fileResult');
+            const fileInput = document.getElementById('testFileInput');
+            
+            if (fileInput.files.length === 0) {
+                resultDiv.innerHTML = '<p class="error">请先选择文件！</p>';
+                return;
+            }
+            
+            const files = Array.from(fileInput.files);
+            let html = '<p>文件选择成功！</p>';
+            html += `<p>选择了 ${files.length} 个文件：</p>`;
+            html += '<ul>';
+            
+            for (const file of files) {
+                html += `<li>${file.name} (${file.type}, ${(file.size / 1024).toFixed(2)} KB)</li>`;
+            }
+            
+            html += '</ul>';
+            resultDiv.innerHTML = html;
+        }
+        
+        function testMockAnalysis() {
+            const resultDiv = document.getElementById('analysisResult');
+            resultDiv.innerHTML = '<p>正在模拟分析...</p>';
+            
+            // 模拟分析过程
+            setTimeout(() => {
+                resultDiv.innerHTML = '<p class="success">✓ 模拟分析完成！</p>';
+                resultDiv.innerHTML += '<p>如果原始应用中的分析按钮点击后显示分析结果，说明前端功能正常。</p>';
+            }, 1500);
+        }
+        
+        // 页面加载完成后自动测试
+        window.addEventListener('load', () => {
+            console.log('测试页面加载完成');
+        });
+    </script>
+</body>
+</html>

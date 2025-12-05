@@ -4,24 +4,60 @@ const MAX_IMAGES = 10; // 允许最多10张图片
 const API_URL = 'http://localhost:5000/api/analyze';
 
 // 模拟数据开关：true - 使用模拟数据，false - 使用真实API
-const USE_MOCK_DATA = false;
+const USE_MOCK_DATA = true;
 
-// DOM元素
-const restartBtn = document.getElementById('restartBtn');
-const dropArea = document.getElementById('dropArea');
-const fileInput = document.getElementById('fileInput');
-const browseBtn = document.getElementById('browseBtn');
-const previewContainer = document.getElementById('previewContainer');
-const analyzeBtn = document.getElementById('analyzeBtn');
-const progressBar = document.getElementById('progressBar');
-const progressText = document.getElementById('progressText');
-const uploadProgress = document.querySelector('.upload-progress');
-const resultContent = document.getElementById('resultContent');
-const resultSection = document.getElementById('resultSection');
+// DOM元素 - 初始化为null，将在页面加载完成后获取
+let restartBtn, dropArea, fileInput, browseBtn, previewContainer, analyzeBtn, progressBar, progressText, uploadProgress, resultContent, resultSection;
 
-// 初始化事件监听
-function initEventListeners() {
-    // 图片上传事件
+// 初始化DOM元素和事件监听
+function initApp() {
+    console.log('initApp - 开始初始化应用');
+    
+    // 获取DOM元素
+    restartBtn = document.getElementById('restartBtn');
+    dropArea = document.getElementById('dropArea');
+    fileInput = document.getElementById('fileInput');
+    browseBtn = document.getElementById('browseBtn');
+    previewContainer = document.getElementById('previewContainer');
+    analyzeBtn = document.getElementById('analyzeBtn');
+    progressBar = document.getElementById('progressBar');
+    progressText = document.getElementById('progressText');
+    uploadProgress = document.querySelector('.upload-progress');
+    resultContent = document.getElementById('resultContent');
+    resultSection = document.getElementById('resultSection');
+    
+    // 验证DOM元素是否成功获取
+    const elements = {
+        restartBtn,
+        dropArea,
+        fileInput,
+        browseBtn,
+        previewContainer,
+        analyzeBtn,
+        progressBar,
+        progressText,
+        uploadProgress,
+        resultContent,
+        resultSection
+    };
+    
+    let allElementsFound = true;
+    for (const [name, element] of Object.entries(elements)) {
+        if (!element) {
+            console.error(`initApp - 无法找到DOM元素: ${name}`);
+            allElementsFound = false;
+        } else {
+            console.log(`initApp - 成功找到DOM元素: ${name}`);
+        }
+    }
+    
+    if (allElementsFound) {
+        console.log('initApp - 所有DOM元素获取成功');
+    } else {
+        console.error('initApp - 部分DOM元素获取失败');
+    }
+    
+    // 初始化事件监听
     fileInput.addEventListener('change', handleFileSelect);
     
     // 拖拽事件
@@ -49,10 +85,21 @@ function initEventListeners() {
 
 // 文件选择处理
 function handleFileSelect(e) {
-    console.log('文件选择事件触发');
+    console.log('handleFileSelect - 文件选择事件触发');
+    
+    // 检查事件对象
+    if (!e || !e.target || !e.target.files) {
+        console.error('handleFileSelect - 事件对象或文件列表无效:', e);
+        return;
+    }
+    
     const files = Array.from(e.target.files);
-    console.log('选择的文件数量:', files.length);
-    console.log('选择的文件详情:', files);
+    console.log('handleFileSelect - 选择的文件数量:', files.length);
+    console.log('handleFileSelect - 选择的文件详情:', files);
+    
+    // 清空文件输入，允许重复选择相同文件
+    e.target.value = '';
+    
     processFiles(files);
 }
 
@@ -104,7 +151,7 @@ function processFiles(files) {
             if (file.size <= 5 * 1024 * 1024) {
                 imageFiles.push(file);
             } else {
-                console.log('文件过大:', file.name, file.size);
+                alert(`文件${file.name}过大（超过5MB），已忽略！`);
             }
         } else {
             nonImageFiles.push(file.name);
@@ -479,4 +526,4 @@ function parseAndDisplayResult(analysisText) {
 // 模拟分析结果（字符串格式，用于直接显示）
 
 // 初始化应用
-document.addEventListener('DOMContentLoaded', initEventListeners);
+document.addEventListener('DOMContentLoaded', initApp);
