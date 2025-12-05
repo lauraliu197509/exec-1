@@ -1,0 +1,5 @@
+flask
+flask-cors
+volcengine-python-sdk[ark]
+pillow
+python-dotenv

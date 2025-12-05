@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朋友圈分析助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 单页面布局 -->
+        <div id="mainPage" class="page">
+            <h1>朋友圈分析助手</h1>
+            <p class="subtitle">通过AI分析，帮你更好地了解TA</p>
+            <div class="intro">
+                <p>上传TA的朋友圈截图，AI将为你分析：</p>
+                <ul>
+                    <li>性格特点</li>
+                    <li>兴趣爱好</li>
+                    <li>生活方式</li>
+                    <li>价值观</li>
+                    <li>情感状态</li>
+                </ul>
+                <p>并提供专属交往建议，助你成功脱单！</p>
+            </div>
+            
+            <div class="upload-info">
+                <p>请上传<span class="highlight">1张以上</span>的朋友圈截图以获得更全面分析</p>
+                <p>支持JPG、PNG、JPEG格式</p>
+            </div>
+
+            <div id="dropArea" class="drop-area">
+                <div class="drop-area-content">
+                    <div class="icon">📸</div>
+                    <p>点击或拖拽图片到此处上传</p>
+                    <input type="file" id="fileInput" accept="image/*" multiple style="position: absolute; top: -1000px;">
+                    <label for="fileInput" id="browseBtn" class="btn secondary" style="cursor: pointer;">浏览文件</label>
+                </div>
+            </div>
+
+            <div id="previewContainer" class="preview-container"></div>
+
+            <div class="upload-progress hidden">
+                <div class="progress-bar">
+                    <div id="progressBar" class="progress"></div>
+                </div>
+                <p id="progressText">上传中...</p>
+            </div>
+
+            <button id="analyzeBtn" class="btn primary disabled">开始分析</button>
+
+            <!-- 分析结果区域 -->
+            <div id="resultSection" class="result-section hidden">
+                <h3>分析结果</h3>
+                <div id="resultContent" class="result-content">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>AI正在分析中，请稍候...</p>
+                    </div>
+                </div>
+                <button id="restartBtn" class="btn secondary">重新分析</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
